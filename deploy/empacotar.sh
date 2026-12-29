@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Monta ./pacote (API compilada + telas) para a VPS. Roda no GitHub Actions ou em qualquer máquina com Node 22: a VPS não compila nada.
 set -euo pipefail; cd "$(dirname "$0")/.."; RAIZ=$PWD; rm -rf ./pacote; mkdir -p pacote/ferramentas
-cd api; npm ci --no-audit --no-fund; npx prisma generate; PACOTE_VPS=1 npm run build
+cd api; npm ci --no-audit --no-fund; npx prisma generate; npx tsc --noEmit -p .; PACOTE_VPS=1 npm run build
 cp -r .next/standalone "$RAIZ/pacote/api"; [ ! -d .next/static ] || cp -r .next/static "$RAIZ/pacote/api/.next/static"
 find "$RAIZ/pacote/api" -maxdepth 1 -name ".env*" -delete
 cp ../deploy/admin.ts prisma/_admin.ts; npx esbuild prisma/_admin.ts --bundle --platform=node --external:@prisma/client --outfile="$RAIZ/pacote/api/admin.cjs" --log-level=warning; rm ./prisma/_admin.ts
