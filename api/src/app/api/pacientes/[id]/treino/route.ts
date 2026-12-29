@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { audit } from '@/lib/audit';
@@ -19,7 +20,8 @@ export async function PUT(req: Request, { params }: Ctx) {
   if (!isFisio(s)) return err('Sem permissao', 403);
   const p = plano.safeParse(await bodyOf(req)); if (!p.success) return err('Dados invalidos', 400);
   if (!(await ownPatient(s, params.id))) return err('Nao encontrado', 404);
-  const r = await db.planoTreino.upsert({ where: { pacienteId: params.id }, create: { ...p.data, pacienteId: params.id, aprovadoPorId: s.sub }, update: { ...p.data, aprovadoPorId: s.sub } });
+  const dados = p.data.dados as Prisma.InputJsonObject;
+  const r = await db.planoTreino.upsert({ where: { pacienteId: params.id }, create: { dados, pacienteId: params.id, aprovadoPorId: s.sub }, update: { dados, aprovadoPorId: s.sub } });
   await audit(s, 'SALVAR_TREINO', 'Paciente', params.id, req);
   return json(r);
 }
