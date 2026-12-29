@@ -1,0 +1,4 @@
+PhysioLab: visualizador
+Abra PhysioLab-visualizador.html com duplo clique (Chrome, Edge, Firefox ou Safari). Funciona sem servidor, em modo demonstração:
+os dados ficam no navegador. Acesso de demonstração: fisio@physiolab.app / fisio123 · paciente@physiolab.app / paciente123.
+Para servir o portal localmente a partir da pasta do projeto: ./install.sh preview

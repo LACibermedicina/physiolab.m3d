@@ -1,0 +1,30 @@
+{
+ "name": "PhysioLab",
+ "short_name": "PhysioLab",
+ "description": "Rede e gest\u00e3o em fisioterapia",
+ "lang": "pt-BR",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eefaff",
+ "theme_color": "#14a3c7",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

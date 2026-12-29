@@ -1,0 +1,124 @@
+{
+ "id": "memoria-visual",
+ "nome": {
+  "pt": "Memória visual",
+  "es": "Memoria visual",
+  "en": "Visual memory"
+ },
+ "versao": "1.0.0",
+ "icone": "🧠",
+ "especialidades": [
+  "neuro",
+  "geri"
+ ],
+ "descricao": {
+  "pt": "Memorize as figuras e encontre os pares: treina memória de trabalho e atenção.",
+  "es": "Memoriza las figuras y encuentra los pares: entrena memoria de trabajo y atención.",
+  "en": "Memorize the pictures and find the pairs: trains working memory and attention."
+ },
+ "parametros": [
+  {
+   "k": "pares",
+   "nome": {
+    "pt": "Pares",
+    "es": "Pares",
+    "en": "Pairs"
+   },
+   "min": 3,
+   "max": 10,
+   "passo": 1,
+   "padrao": 4
+  },
+  {
+   "k": "exposicaoMs",
+   "nome": {
+    "pt": "Tempo de memorização (ms)",
+    "es": "Tiempo de memorización (ms)",
+    "en": "Memorization time (ms)"
+   },
+   "min": 500,
+   "max": 3000,
+   "passo": 250,
+   "padrao": 1500
+  }
+ ],
+ "metricas": [
+  {
+   "k": "acerto",
+   "nome": {
+    "pt": "Acerto",
+    "es": "Acierto",
+    "en": "Accuracy"
+   },
+   "un": "%",
+   "melhor": "maior",
+   "meta": 85
+  },
+  {
+   "k": "tempoS",
+   "nome": {
+    "pt": "Tempo",
+    "es": "Tiempo",
+    "en": "Time"
+   },
+   "un": "s",
+   "melhor": "menor"
+  },
+  {
+   "k": "erros",
+   "nome": {
+    "pt": "Erros",
+    "es": "Errores",
+    "en": "Errors"
+   },
+   "un": "",
+   "melhor": "menor"
+  }
+ ],
+ "adaptacao": [
+  {
+   "se": {
+    "k": "acerto",
+    "op": ">=",
+    "v": 85,
+    "sessoes": 3
+   },
+   "ent": {
+    "k": "pares",
+    "delta": 1
+   },
+   "nota": {
+    "pt": "Acerto alto em 3 sessões: aumentar a carga de memória.",
+    "es": "Acierto alto en 3 sesiones: aumentar la carga de memoria.",
+    "en": "High accuracy in 3 sessions: increase memory load."
+   }
+  },
+  {
+   "se": {
+    "k": "acerto",
+    "op": "<",
+    "v": 60,
+    "sessoes": 2
+   },
+   "ent": {
+    "k": "pares",
+    "delta": -1
+   },
+   "nota": {
+    "pt": "Acerto baixo em 2 sessões: reduzir a dificuldade.",
+    "es": "Acierto bajo en 2 sesiones: reducir la dificultad.",
+    "en": "Low accuracy in 2 sessions: reduce difficulty."
+   }
+  }
+ ],
+ "relevancia": {
+  "neuro": [
+   "acerto",
+   "tempoS"
+  ],
+  "geri": [
+   "acerto",
+   "erros"
+  ]
+ }
+}

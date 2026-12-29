@@ -1,0 +1,23 @@
+[Unit]
+Description=PhysioLab API (physiolab.m3d.pro)
+After=network.target postgresql.service
+
+[Service]
+User=physiolab-m3d
+WorkingDirectory=__DIR__/app/api
+EnvironmentFile=__DIR__/physiolab.env
+# credenciais comuns dos apps m3d.pro (prevalecem); as que o PhysioLab não usa são retiradas do processo
+EnvironmentFile=-/etc/m3d/comum.env
+UnsetEnvironment=STRIPE_SECRET_KEY STRIPE_PUBLISHABLE_KEY STRIPE_PMC_TEST STRIPE_PMC_LIVE MERCADOPAGO_ACCESS_TOKEN MERCADOPAGO_PUBLIC_KEY NCBI_API_KEY
+Environment=NODE_ENV=production NODE_OPTIONS=--max-old-space-size=320
+ExecStart=/usr/bin/env node server.js
+Restart=always
+RestartSec=4
+MemoryMax=600M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

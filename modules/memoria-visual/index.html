@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:0;padding:12px;background:#eefaff;color:#10294a;text-align:center}h3{margin:6px}button{font:inherit}</style><style>.g{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);max-width:440px;margin:auto}.c{aspect-ratio:1;border:0;border-radius:14px;font-size:2rem;background:#14a3c7;color:#fff}.c.o{background:#fff}.c.m{background:#9be15d}</style><h3 id=h></h3><div class=g id=g></div><p id=s></p><script>
+const T={pt:['Memorize e encontre os pares','Fim!'],es:['Memoriza y encuentra los pares','¡Fin!'],en:['Memorize and find the pairs','Done!']},E=['🍎','🚗','🐶','⭐','🎈','🌳','🐟','🎵','🔔','🍋'];
+let P={pares:4,exposicaoMs:1500},L='pt',lock=1,sel=[],err=0,ok=0,t0=0;addEventListener('message',e=>{if(e.data&&e.data.type==='init'){P={...P,...e.data.params};L=e.data.lang||'pt';start();}});parent.postMessage({type:'ready'},'*');
+const np=()=>g.children.length/2;
+function start(){const n=Math.max(2,Math.min(10,+P.pares)),d=[...E.slice(0,n),...E.slice(0,n)].sort(()=>Math.random()-.5);h.textContent=T[L][0];g.innerHTML='';err=ok=0;lock=1;sel=[];
+ d.forEach(x=>{const b=document.createElement('button');b.className='c o';b.textContent=x;b.dataset.v=x;b.onclick=()=>pick(b);g.append(b);});
+ setTimeout(()=>{[...g.children].forEach(b=>{b.className='c';b.textContent='?';});lock=0;t0=Date.now();},+P.exposicaoMs);}
+function pick(b){if(lock||b.className!=='c')return;b.className='c o';b.textContent=b.dataset.v;sel.push(b);if(sel.length<2)return;lock=1;const [a,c]=sel;sel=[];
+ if(a.dataset.v===c.dataset.v){a.className=c.className='c m';ok++;lock=0;if(ok===np())end();}else{err++;setTimeout(()=>{a.className=c.className='c';a.textContent=c.textContent='?';lock=0;},700);}}
+function end(){const t=(Date.now()-t0)/1000,tot=ok+err;s.textContent=T[L][1];parent.postMessage({type:'result',duracaoS:Math.round(t),metrics:{acerto:Math.round(ok/tot*100),tempoS:+t.toFixed(1),erros:err}},'*');}
+</script>

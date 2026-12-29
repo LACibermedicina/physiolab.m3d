@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:0;padding:12px;background:#eefaff;color:#10294a;text-align:center}h3{margin:6px}button{font:inherit}</style><h3 id=h></h3><div id=a style="position:relative;height:60vh;max-width:460px;margin:8px auto;background:#fff;border-radius:16px;overflow:hidden"></div><p id=s></p><script>
+const T={pt:['Toque nos alvos o mais rápido que puder','Fim!'],es:['Toca los objetivos lo más rápido que puedas','¡Fin!'],en:['Tap the targets as fast as you can','Done!']};
+let P={duracaoS:30,tamanho:64,intervaloMs:1200},L='pt',hits=0,miss=0,rts=[],t1=0,end=0,tm;addEventListener('message',e=>{if(e.data&&e.data.type==='init'){P={...P,...e.data.params};L=e.data.lang||'pt';start();}});parent.postMessage({type:'ready'},'*');
+function start(){h.textContent=T[L][0];hits=miss=0;rts=[];end=Date.now()+P.duracaoS*1000;next();}
+function next(){clearTimeout(tm);if(Date.now()>=end)return fin();a.innerHTML='';const d=document.createElement('button'),sz=+P.tamanho,W=Math.max(1,a.clientWidth-sz),H=Math.max(1,a.clientHeight-sz);
+ d.style.cssText='position:absolute;border:0;border-radius:50%;background:#ff7a45;width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*W+'px;top:'+Math.random()*H+'px';t1=Date.now();
+ d.onpointerdown=()=>{rts.push(Date.now()-t1);hits++;next();};a.append(d);tm=setTimeout(()=>{miss++;next();},+P.intervaloMs);}
+function fin(){a.innerHTML='';s.textContent=T[L][1];const m=rts.length?Math.round(rts.reduce((x,y)=>x+y,0)/rts.length):0;parent.postMessage({type:'result',duracaoS:+P.duracaoS,metrics:{tempoMedioMs:m,acertos:hits,perdas:miss}},'*');}
+</script>

@@ -1,0 +1,9 @@
+.env
+.env.bak.*
+backups/
+install.log
+api/node_modules
+api/.next
+pacote/
+mobile/dist/
+node_modules/

@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;margin:0;padding:12px;background:#eefaff;color:#10294a;text-align:center}h3{margin:6px}button{font:inherit}</style><h3 id=h></h3><div id=c style="width:150px;height:150px;border-radius:50%;background:#14a3c7;margin:40px auto;transition:transform linear"></div><button id=b style="padding:18px 34px;font-size:1.1rem;border:0;border-radius:999px;background:#ff7a45;color:#fff">🫁</button><p id=s></p><script>
+const T={pt:['Respiração guiada','Inspire (segure o botão)','Expire (solte)','Fim!'],es:['Respiración guiada','Inspira (mantén el botón)','Espira (suelta)','¡Fin!'],en:['Guided breathing','Inhale (hold the button)','Exhale (release)','Done!']};
+let P={inspiraS:4,expiraS:6,ciclos:5},L='pt',down=0,tot=0,okc=0,ph='i',cyc=0,iv;addEventListener('message',e=>{if(e.data&&e.data.type==='init'){P={...P,...e.data.params};L=e.data.lang||'pt';start();}});parent.postMessage({type:'ready'},'*');
+b.onpointerdown=()=>{down=1;};b.onpointerup=b.onpointerleave=()=>{down=0;};
+function start(){h.textContent=T[L][0];tot=okc=cyc=0;iv=setInterval(()=>{tot++;if((ph==='i')===!!down)okc++;},100);phase('i');}
+function phase(p){ph=p;const d=p==='i'?+P.inspiraS:+P.expiraS;c.style.transitionDuration=d+'s';c.style.transform=p==='i'?'scale(1.6)':'scale(1)';s.textContent=T[L][p==='i'?1:2];
+ setTimeout(()=>{if(p==='i')phase('e');else if(++cyc<+P.ciclos)phase('i');else fin();},d*1000);}
+function fin(){clearInterval(iv);s.textContent=T[L][3];parent.postMessage({type:'result',duracaoS:Math.round(tot/10),metrics:{aderencia:Math.round(okc/Math.max(1,tot)*100),ciclos:cyc,ritmoPorMin:+(60/(+P.inspiraS+ +P.expiraS)).toFixed(1)}},'*');}
+</script>

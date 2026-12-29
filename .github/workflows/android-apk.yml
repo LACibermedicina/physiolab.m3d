@@ -1,0 +1,22 @@
+name: android-apk
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'URL HTTPS do servidor PhysioLab (ex.: https://portal.exemplo.com)'
+        required: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Gerar APK (o runner já traz o Android SDK)
+        run: bash mobile/build-apk.sh --server "${{ inputs.server_url }}" --yes
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysioLab-apk
+          path: mobile/dist/*.apk

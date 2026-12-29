@@ -1,0 +1,16 @@
+{
+  "appId": "pro.m3d.physiolab",
+  "appName": "PhysioLab",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#14a3c7"
+    }
+  }
+}

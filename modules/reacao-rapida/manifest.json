@@ -1,0 +1,136 @@
+{
+ "id": "reacao-rapida",
+ "nome": {
+  "pt": "Reação rápida",
+  "es": "Reacción rápida",
+  "en": "Quick reaction"
+ },
+ "versao": "1.0.0",
+ "icone": "⚡",
+ "especialidades": [
+  "neuro",
+  "orto"
+ ],
+ "descricao": {
+  "pt": "Toque nos alvos que aparecem: treina velocidade de reação e coordenação olho-mão.",
+  "es": "Toca los objetivos que aparecen: entrena velocidad de reacción y coordinación ojo-mano.",
+  "en": "Tap the targets that appear: trains reaction speed and hand-eye coordination."
+ },
+ "parametros": [
+  {
+   "k": "duracaoS",
+   "nome": {
+    "pt": "Duração (s)",
+    "es": "Duración (s)",
+    "en": "Duration (s)"
+   },
+   "min": 15,
+   "max": 60,
+   "passo": 5,
+   "padrao": 30
+  },
+  {
+   "k": "tamanho",
+   "nome": {
+    "pt": "Tamanho do alvo (px)",
+    "es": "Tamaño del objetivo (px)",
+    "en": "Target size (px)"
+   },
+   "min": 32,
+   "max": 120,
+   "passo": 8,
+   "padrao": 64
+  },
+  {
+   "k": "intervaloMs",
+   "nome": {
+    "pt": "Tempo por alvo (ms)",
+    "es": "Tiempo por objetivo (ms)",
+    "en": "Time per target (ms)"
+   },
+   "min": 600,
+   "max": 2000,
+   "passo": 100,
+   "padrao": 1200
+  }
+ ],
+ "metricas": [
+  {
+   "k": "tempoMedioMs",
+   "nome": {
+    "pt": "Tempo médio de reação",
+    "es": "Tiempo medio de reacción",
+    "en": "Mean reaction time"
+   },
+   "un": "ms",
+   "melhor": "menor",
+   "meta": 600
+  },
+  {
+   "k": "acertos",
+   "nome": {
+    "pt": "Acertos",
+    "es": "Aciertos",
+    "en": "Hits"
+   },
+   "un": "",
+   "melhor": "maior"
+  },
+  {
+   "k": "perdas",
+   "nome": {
+    "pt": "Alvos perdidos",
+    "es": "Objetivos perdidos",
+    "en": "Missed targets"
+   },
+   "un": "",
+   "melhor": "menor"
+  }
+ ],
+ "adaptacao": [
+  {
+   "se": {
+    "k": "tempoMedioMs",
+    "op": "<=",
+    "v": 600,
+    "sessoes": 3
+   },
+   "ent": {
+    "k": "intervaloMs",
+    "delta": -1
+   },
+   "nota": {
+    "pt": "Reação rápida e estável: reduzir o tempo por alvo.",
+    "es": "Reacción rápida y estable: reducir el tiempo por objetivo.",
+    "en": "Fast, stable reaction: reduce time per target."
+   }
+  },
+  {
+   "se": {
+    "k": "perdas",
+    "op": ">=",
+    "v": 10,
+    "sessoes": 2
+   },
+   "ent": {
+    "k": "tamanho",
+    "delta": 1
+   },
+   "nota": {
+    "pt": "Muitos alvos perdidos: aumentar o tamanho do alvo.",
+    "es": "Muchos objetivos perdidos: aumentar el tamaño del objetivo.",
+    "en": "Many missed targets: increase target size."
+   }
+  }
+ ],
+ "relevancia": {
+  "neuro": [
+   "tempoMedioMs",
+   "perdas"
+  ],
+  "orto": [
+   "tempoMedioMs",
+   "acertos"
+  ]
+ }
+}

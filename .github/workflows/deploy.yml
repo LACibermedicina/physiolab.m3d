@@ -1,0 +1,56 @@
+# Testa a cada push. Publica na VPS se o segredo VPS_SSH_KEY existir (a mesma chave do appet/revalida:
+# Settings > Secrets and variables > Actions). Variáveis opcionais: VPS_HOST, VPS_USER, VPS_PORT, DOMINIO.
+name: Testar e publicar
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: publicar-vps, cancel-in-progress: false }
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: teste, POSTGRES_DB: teste }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Testes do portal, dos jogos e das bibliotecas
+        run: bash tests/all.sh
+      - name: Compilar o pacote
+        run: bash deploy/empacotar.sh
+      - name: Testar o servidor com PostgreSQL
+        env: { DATABASE_URL: 'postgresql://postgres:teste@127.0.0.1:5432/teste' }
+        run: bash tests/servidor.sh
+      - run: tar czf pacote.tgz pacote
+      - uses: actions/upload-artifact@v4
+        with: { name: pacote, path: pacote.tgz, retention-days: 3 }
+  publicar:
+    needs: testar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOST: ${{ vars.VPS_HOST || '159.223.22.82' }}
+      USUARIO: ${{ vars.VPS_USER || 'root' }}
+      PORTA_SSH: ${{ vars.VPS_PORT || '22' }}
+      DOMINIO: ${{ vars.DOMINIO || 'physiolab.m3d.pro' }}
+      KEY: ${{ secrets.VPS_SSH_KEY }}
+    steps:
+      - if: env.KEY == ''
+        run: echo "::notice::Sem o segredo VPS_SSH_KEY neste repositório - testado, mas não publicado."
+      - if: env.KEY != ''
+        uses: actions/download-artifact@v4
+        with: { name: pacote }
+      - if: env.KEY != ''
+        name: Publicar
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh; printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/vps; chmod 600 ~/.ssh/vps
+          ssh-keyscan -T 15 -p "$PORTA_SSH" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          V="ssh -i $HOME/.ssh/vps -p $PORTA_SSH $USUARIO@$HOST"
+          $V "set -e; mkdir -p /opt/physiolab.m3d; cd /opt/physiolab.m3d; rm -rf /opt/physiolab.m3d/novo /opt/physiolab.m3d/pacote; tar xzf -; mv pacote novo" < pacote.tgz
+          $V "bash /opt/physiolab.m3d/novo/deploy/vps-preparar.sh --dominio '$DOMINIO'"
