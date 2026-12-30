@@ -73,3 +73,6 @@ html.app body{font-size:16px;overscroll-behavior-y:contain;-webkit-tap-highlight
 html.app #dock{top:auto;bottom:0;right:0;width:auto;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--ln);padding-top:6px}
 html.app main{margin:0 auto}html.app #pbar{margin-left:0}html.app .wm small{display:none}html.app header{padding:6px 12px}
 html.app .tile{min-height:112px}html.app .dk{min-width:64px}
+
+/* dentro do app integrado: o cabeçalho é o do app */
+.embutido header{display:none}.embutido main{padding-top:10px}

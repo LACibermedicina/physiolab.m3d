@@ -62,7 +62,7 @@ fi
 SA=/etc/nginx/sites-available; SE=/etc/nginx/sites-enabled; CONF=$SA/$DOMINIO.conf; LINK=$SE/$DOMINIO.conf; CERT=/etc/letsencrypt/live/$DOMINIO
 G=$BASE/nginx-anterior/$(date +%Y%m%d-%H%M%S); mkdir -p "$G"; [ ! -f "$CONF" ] || cp "$CONF" "$G/atual.conf"
 site(){ cat <<FIM
-    root $APP/ilha;
+    root $APP/app;
     index index.html;
     server_tokens off;
     client_max_body_size 12m;
@@ -70,6 +70,10 @@ site(){ cat <<FIM
     location /.well-known/acme-challenge/ { root /var/www/html; }
     location = /portal { return 301 /portal/; }
     location /portal/ { alias $APP/portal/; include $BASE/cabecalhos.conf; }
+    location = /academia { return 301 /; }
+    location /academia/ { return 301 /; }
+    location = /ilha { return 301 /ilha/; }
+    location /ilha/ { alias $APP/ilha/; include $BASE/cabecalhos.conf; }
     location = /api/auth/login { limit_req zone=physiolab_login burst=8 nodelay; limit_req_status 429; include $BASE/proxy.conf; }
     location /api/ { include $BASE/proxy.conf; }
     location / { include $BASE/cabecalhos.conf; add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; frame-ancestors 'self'" always; }

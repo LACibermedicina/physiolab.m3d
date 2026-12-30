@@ -418,3 +418,14 @@ model ComentarioTicket {
   texto     String
   createdAt DateTime       @default(now())
 }
+
+/// Academia: documentos por tipo (membro, perfil, plano, reg, com, conf, aud). Regras de acesso em src/lib/academia/nucleo.js
+model AcademiaDoc {
+  tipo         String
+  id           String
+  dono         String?
+  dados        Json
+  atualizadoEm DateTime @default(now()) @updatedAt
+  @@id([tipo, id])
+  @@index([tipo, dono])
+}

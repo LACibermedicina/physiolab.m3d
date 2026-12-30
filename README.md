@@ -5,7 +5,8 @@ Ecossistema m3d.pro.
 
 
 ## Em produção: https://physiolab.m3d.pro
-- `/` Ilha 3D em voxel (`ilha/`): demonstração, registros só no aparelho de quem usa.
+- `/` app integrado (`app/`): login único, níveis de acesso, Ilha 3D, treino por objetivo/condição/aparelhos, foco imersivo, diário, dieta, jogos, evolução, ciência, portal clínico embutido, gestão e demonstração, em 5 idiomas. A primeira conta de médico ou gestor que abrir vira administradora. Regras em `app/nucleo.js` (cópia idêntica em `api/src/lib/academia/`).
+- `/ilha/` Ilha original, avulsa, só demonstração.
 - `/portal/` portal clínico com login no servidor (sem contas de demonstração). `/api/` API.
 - Na VPS: `/opt/physiolab.m3d` (serviço `physiolab-m3d`, banco `physiolab_m3d`), sem Docker. Credenciais de IA, e-mail e vídeo vêm de `/etc/m3d/comum.env` (`m3d-env`).
 - Contas: `physiolab-conta listar | criar EMAIL PAPEL NOME | senha EMAIL`. O 1º acesso fica em `/root/physiolab-acesso.txt`.

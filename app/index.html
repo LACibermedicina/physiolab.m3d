@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PhysioLab</title>
+<meta name="claude:search" content="App de fisioterapia, academia e saúde em uma ilha 3D de blocos. Reúne treinos montados conforme objetivo, condição e aparelhos livres, diário, dieta, três jogos terapêuticos, evidências, evolução, portal clínico e área administrativa com níveis de acesso. Cinco idiomas por bandeira e demonstração com pessoas fictícias.">
+<meta name="description" content="Fisioterapia, academia e saúde em um só app, com demonstração 3D.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffd23f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1c1636);--card:light-dark(#fff,#2a2350);--soft:light-dark(#fff3c9,#393065);--ink:light-dark(#1d1a3a,#fbf7ff);--mu:light-dark(#5a5570,#cbc3e8);--ln:light-dark(#eedd9d,#51478a);--cor:#ff6a3d;--teal:#12a594;--sel:light-dark(#1d1a3a,#ffd23f);--selt:light-dark(#fff,#1d1a3a);--sala:light-dark(#ffe08a,#3a2f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:21px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:4px solid light-dark(#1d1a3a,#fff);outline-offset:2px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-calmo] *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<style>
+.pular{position:absolute;left:8px;top:-90px;background:#1d1a3a;color:#fff;padding:12px;border-radius:12px;z-index:30}.pular:focus{top:8px}
+#topo{display:flex;align-items:center;gap:8px;padding:10px 16px;max-width:1240px;margin:auto}#topo .f{font-size:22px;margin-inline-end:auto;display:flex;gap:8px;align-items:center}
+.sq{width:48px;height:48px;border-radius:15px;background:var(--card);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 #1d1a3a26;transition:transform .12s}.sq:active{transform:translateY(3px)}.sq svg{display:block;border-radius:5px}
+.bands{display:flex;background:var(--card);border-radius:15px;box-shadow:0 4px 0 #1d1a3a26;padding:0 3px;flex:none}.bands button{width:38px;height:48px;display:grid;place-items:center;border-radius:11px;opacity:.62}.bands svg{border-radius:4px;display:block;box-shadow:0 0 0 1px #0002}.bands [aria-pressed=true]{opacity:1}.bands [aria-pressed=true] svg{box-shadow:0 0 0 3px var(--cor)}.bands button:hover{opacity:1}
+.palco.mundo{background:linear-gradient(light-dark(#4fc3e8,#0d1740),light-dark(#ffe6ae,#5b3f8f))}.palco.mundo.alto{height:min(62vh,600px)}.palco.mundo.jogando{height:min(56vh,560px)}.palco.carrega::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:9px;background:var(--cor);animation:gira 1s infinite}@keyframes gira{50%{transform:translateY(-22px) rotate(90deg)}}
+.palco .sem{pointer-events:none}.jogando .sem{display:none}
+.pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pins>*{position:absolute;left:0;top:0;pointer-events:auto}.pin{background:var(--card);border-radius:14px;padding:4px 12px;font:600 14px/1 Fredoka,"PingFang SC",sans-serif;box-shadow:0 4px 0 #1d1a3a33;white-space:nowrap}.pin:hover{background:#ffd23f;color:#1d1a3a}.tag3{background:#1d1a3ae0;color:#fff;border-radius:9px;padding:3px 8px;font:600 13px/1.2 Nunito,sans-serif;pointer-events:none!important;white-space:nowrap}.pins.flat{display:grid;grid-template-columns:repeat(4,60px);gap:8px;place-content:center}.pins.flat>*{position:static;background:var(--card);min-height:52px;border-radius:12px;visibility:visible!important}
+.hud{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:700 28px/1 Fredoka,sans-serif;color:#fff;background:#1d1a3ad9;padding:9px 16px;border-radius:16px;pointer-events:none;white-space:nowrap}.hud:empty{display:none}
+iframe.clin{width:100%;height:calc(100dvh - 210px);min-height:560px;border:0;border-radius:26px;background:var(--card)}input[type=range]{padding:0;accent-color:var(--teal)}
+#faixa{background:var(--cor);color:#1d1a3a}#faixa>div{max-width:1240px;margin:auto;padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}#faixa button{background:#fff8;border-radius:12px;padding:0 12px;font-size:15px}#faixa button[aria-pressed=true]{background:#1d1a3a;color:#fff}#faixa .esp{flex:1}
+#nav{display:flex;z-index:5}#nav button{display:flex;align-items:center;gap:8px;border-radius:16px;font:600 15px/1.1 Fredoka,"PingFang SC",sans-serif;padding:8px 14px}#nav [aria-current]{background:var(--sel);color:var(--selt)}#nav i{min-width:20px;height:20px;border-radius:10px;background:var(--cor);color:#1d1a3a;font:700 13px/20px Nunito;text-align:center;padding:0 5px}
+#corpo{max-width:1240px;margin:auto;padding:10px 16px 40px}
+@media(min-width:860px){#nav .sm{display:none}#nav{flex-wrap:wrap;max-width:1240px;margin:auto;padding:0 16px 6px;gap:6px}#nav button{background:var(--card)}}
+@media(max-width:859px){#nav .lg{display:none}#nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 #1d1a3a1f}#nav button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:13px;position:relative}#nav i{position:absolute;top:0;right:8px}#corpo{padding-bottom:110px}}
+.g2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){.g2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.g2.lado{grid-template-columns:minmax(0,1fr) 380px}.gruda{position:sticky;top:12px}}
+.pil>*+*{margin-top:14px}.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 6px 0 #1d1a3a1f}.card>*+*{margin-top:12px}
+.palco{position:relative;border-radius:26px;overflow:hidden;background:var(--sala);height:min(44vh,400px);min-height:260px}.palco canvas,#foco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}.palco .sem{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.palco .ab{position:absolute;right:12px;bottom:14px;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cor);color:#1d1a3a;font:600 17px/1.15 Fredoka,"PingFang SC",sans-serif;border-radius:16px;padding:12px 18px;min-height:50px;box-shadow:0 5px 0 #b8431c;transition:transform .1s,box-shadow .1s}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b8431c}.btn.b2{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--ln)}.btn.b3{background:#1d1a3a;color:#fff;box-shadow:0 5px 0 #0007}.btn.ok{background:#5fd6a4;box-shadow:0 5px 0 #2a9368}.btn.w{width:100%}.btn[disabled]{opacity:.5;cursor:default}
+.esp{overflow-wrap:anywhere}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.esp{flex:1}.mu{color:var(--mu);font-size:15px;line-height:1.4}.big{font:700 34px/1 Fredoka,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);border-radius:14px;padding:8px 13px;font:600 15px/1.15 Fredoka,"PingFang SC",sans-serif;display:inline-flex;align-items:center;gap:6px}.chip[aria-pressed=true]{background:var(--sel);color:var(--selt)}.chip.off{text-decoration:line-through;opacity:.75}
+.lista{display:grid;gap:10px}.it{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:10px 12px;width:100%;text-align:start;min-height:62px}.it>div{flex:1}.it b{display:block;font:600 17px/1.2 Fredoka,"PingFang SC",sans-serif}.it.on{box-shadow:inset 0 0 0 3px var(--cor)}.n{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center;font:600 16px/1 Fredoka,sans-serif;flex:none}.n.ok{background:#5fd6a4;color:#1d1a3a}
+.nota{background:light-dark(#ffe3d6,#5a2f3f);border-radius:16px;padding:11px 14px;font-size:15px;line-height:1.42}.nota.v{background:light-dark(#d8f6e8,#1f4f48)}.nota.g{background:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.nums button{background:var(--soft);border-radius:12px;font:600 17px/1 Fredoka,sans-serif}.nums [aria-pressed=true]{background:var(--sel);color:var(--selt)}
+.st{display:inline-flex;align-items:center;gap:6px}.st button{width:44px;height:44px;border-radius:13px;background:var(--soft);font-size:22px;line-height:1}.st input{width:70px;text-align:center}.it .st button{background:var(--card)}
+select{text-overflow:ellipsis}input,select,textarea{max-width:100%;background:var(--soft);border:2px solid var(--ln);border-radius:14px;padding:10px 12px;min-height:48px;font-size:16px;width:100%}input[type=checkbox]{width:28px;min-height:28px;height:28px;accent-color:var(--teal);flex:none}label.c{display:flex;gap:10px;align-items:center;min-height:48px}label>span{display:block;margin-bottom:4px}
+.bar{height:12px;border-radius:8px;background:var(--ln);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--teal);border-radius:8px;transition:width .5s}
+.zona{position:relative;height:14px;border-radius:9px;background:var(--ln);margin:8px 0 4px}.zona i{position:absolute;top:0;bottom:0;background:#5fd6a4;border-radius:9px}.zona u{position:absolute;top:-5px;width:10px;height:24px;margin-left:-5px;border-radius:6px;background:var(--ink)}
+.sem6{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;align-items:end;text-align:center;font-size:14px}.sem6 i{display:block;background:var(--teal);border-radius:8px 8px 3px 3px;min-height:4px;margin:4px auto;width:72%}.sem6 div:last-child i{background:var(--cor)}
+.bal{border-radius:18px;padding:11px 14px;background:var(--soft);max-width:88%}.bal.eu{margin-inline-start:auto;background:light-dark(#d8f6e8,#1f4f48)}
+.passo{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:12px;background:var(--soft);transition:background .25s,transform .25s}.passo.on{background:#ffd23f;color:#1d1a3a;transform:scale(1.015)}.passo b{font:600 16px/1.2 Fredoka,"PingFang SC",sans-serif;display:block}
+.capa{display:grid;gap:20px}.capa h1{font-size:clamp(38px,8vw,72px);line-height:.98}.capa .p{font-size:19px;max-width:34ch}@media(min-width:860px){.capa{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:calc(100dvh - 130px)}.capa .palco{height:min(72vh,640px)}}
+#aviso{position:fixed;left:50%;bottom:96px;transform:translate(-50%,40px);opacity:0;background:#1d1a3a;color:#fff;border-radius:16px;padding:12px 18px;pointer-events:none;transition:.3s;z-index:60;max-width:88vw;text-align:center}#aviso.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:28px;background:var(--card);color:var(--ink);padding:20px;width:min(480px,calc(100% - 24px));max-height:88dvh;overflow:auto}dialog::backdrop{background:#1d1a3a99}dialog>*+*{margin-top:14px}
+#foco{position:fixed;inset:0;z-index:40;background:var(--sala);display:none}#foco.on{display:block}#fcena{position:absolute;inset:0 0 46% 0}#fcena canvas{touch-action:none}#finfo{position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--card);border-radius:28px 28px 0 0;padding:14px 16px 20px;overflow:auto}#finfo>*+*{margin-top:12px}
+#ftopo{position:absolute;z-index:2;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;pointer-events:none}#ftopo>*{pointer-events:auto}#ftopo h2{flex:1;color:light-dark(#1d1a3a,#fff);font-size:clamp(22px,5vw,34px)}
+#fpe{position:absolute;z-index:2;left:0;right:0;padding:0 14px 6px;bottom:calc(46% + 8px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#fpe .chip{flex:none}#fpe .div{width:2px;flex:none;background:#1d1a3a55;border-radius:2px;margin:8px 2px}#fpe .chip{background:var(--card);min-height:44px}#fpe .chip[aria-pressed=true]{background:var(--sel)}
+@media(min-width:860px){#fcena{inset:0 420px 0 0}#finfo{left:auto;width:404px;top:16px;right:16px;bottom:16px;height:auto;border-radius:28px;padding:20px}#ftopo{right:440px}#fpe{right:424px;bottom:16px;flex-wrap:wrap}}
+@media(max-width:480px){#topo{padding:8px 10px;gap:6px}#topo .f span{display:none}.bands button{width:36px}#faixa .vc,#faixa b{display:none}#faixa>div{flex-wrap:nowrap;padding:6px 10px;gap:6px}#faixa button{flex:1 1 auto;padding:0 8px;font-size:14px}#faixa .xs{flex:none}}
+@media(max-width:859px){.hj>.pil{display:contents}.hj>.pil>*{margin:0}.hj .palco{order:-2;height:270px;min-height:0}.hj .tr{order:-1}}
+</style>
+<a class="pular" href="#corpo" id="pular"></a>
+<div id="faixa" hidden></div>
+<header id="topo"></header>
+<nav id="nav"></nav>
+<main id="corpo" tabindex="-1"><h1>PhysioLab</h1></main>
+<div id="foco" role="dialog" aria-modal="true" aria-labelledby="fh"><div id="fcena"></div><div id="ftopo"></div><div id="fpe"></div><div id="finfo"></div></div>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<div id="aviso"></div><div id="viva" class="sr" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

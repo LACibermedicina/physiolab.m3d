@@ -9,4 +9,5 @@ run "portal: jogos (fluxos do profissional e do paciente)" node tests/run.js tes
 run "portal: jogos em modo servidor" node tests/run.js tests/games-server.test.js
 run "portal: sincronização, atualização entre aparelhos e lembretes" node tests/run.js tests/sync.test.js
 run "api: permissões, CORS e validação de módulos" node --experimental-strip-types tests/api-lib.test.ts
+run "academia: montagem, progressão e níveis de acesso" node tests/academia.mjs
 exit $fail
