@@ -219,5 +219,5 @@ function pinta(ini){doc.lang=LINGUAS[P.ln][0];doc.toggleAttribute('data-calmo',P
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>W&&W.noite(escuro()));
 pinta();
 import('./gym3d.js').then(m=>m.criarGinasio(cv)).then(w=>{W=w;window.__W=w;W.quadro=quadro;cena();if(fEx)desF();}).catch(e=>{console.warn(e);falhou=true;cv.remove();cena();});
-(async()=>{if(P.como)await demo(P.como);try{const e=await api('GET');if(!e.eu)throw 0;serv=true;if(S!=='demo'){S='serv';E=e;aba=ABAS()[0];}}catch(e){serv=e.codigo==='401'||e.status===403||e.status>=500;if(S!=='demo'){if(e.codigo==='trocar')ent='troca';else if(e.status===403)erro=t('semacesso');}}if(S!=='demo'&&!(ent==='login'&&serv))pinta();})();
+(async()=>{try{const e=await api('GET');if(!e.eu)throw 0;serv=true;if(S!=='demo'){S='serv';E=e;aba=ABAS()[0];}}catch(e){serv=e.codigo==='401'||e.status===403||e.status>=500;if(S!=='demo'){if(e.codigo==='trocar')ent='troca';else if(e.status===403)erro=t('semacesso');}}if(S!=='demo'&&!(ent==='login'&&serv))pinta();})();
 document.addEventListener('change',e=>{if(e.target.id==='lg-ver')for(const i of document.querySelectorAll('#lg-senha,#tr-atual,#tr-nova,#tr-rep'))i.type=e.target.checked?'text':'password';});
