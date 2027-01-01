@@ -42,9 +42,10 @@ function repositorio(nivel: string, lote = false): Repo {
 async function atorDe(s: Session): Promise<Ator | null> {
   const u = await db.usuario.findUnique({ where: { id: s.sub } }); if (!u || !u.ativo) return null;
   const m = await db.academiaDoc.findUnique({ where: { tipo_id: { tipo: 'membro', id: u.id } } });
-  if (m) { const d = m.dados as { nome: string; nivel: string; ativo: boolean }; return d.ativo ? { id: u.id, nome: d.nome, nivel: d.nivel } : null; }
+  if (m) { const d = m.dados as { nome: string; nivel: string; ativo: boolean }; if (d.ativo && u.trocarSenha) throw erroDe('trocar', 403); return d.ativo ? { id: u.id, nome: d.nome, nivel: d.nivel } : null; }
   if ((u.role === 'MEDICO' || u.role === 'GESTOR_CLINICA') && !(await db.academiaDoc.count({ where: { tipo: 'membro' } }))) {
     await db.academiaDoc.create({ data: { tipo: 'membro', id: u.id, dono: u.id, dados: { nome: u.nome, email: u.email, nivel: 'ADMIN', ativo: true, instrutorId: null } } });
+    if (u.trocarSenha) throw erroDe('trocar', 403);
     return { id: u.id, nome: u.nome, nivel: 'ADMIN' };
   }
   return null;

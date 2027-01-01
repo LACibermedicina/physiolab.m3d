@@ -43,6 +43,21 @@ if saudavel; then ok "API no ar em 127.0.0.1:$PORTA"; else
   erro "a API não subiu"; journalctl -u $SVC -n 15 --no-pager -o cat
   if [ -d $ANT ]; then mv $APP "$BASE/app.falhou.$(date +%s)"; mv $ANT $APP; systemctl restart $SVC; av "voltei para a versão anterior"; else systemctl disable --now $SVC >/dev/null 2>&1; fi; exit 1; fi
 
+# ---- cópia diária do banco (30 dias), conferida ao gravar
+cat > $BASE/backup.sh <<'FIM'
+#!/usr/bin/env bash
+set -euo pipefail; umask 077; D=/opt/physiolab.m3d/backups; mkdir -p -m 700 $D
+[ "$(df -Pm /opt | awk 'NR==2{print $4}')" -gt 300 ] || { echo "disco quase cheio: cópia não feita" >&2; exit 1; }
+F=$D/$(date +%Y%m%d-%H%M%S).sql.gz; cd /; sudo -u postgres pg_dump physiolab_m3d | gzip > "$F.parcial"
+gzip -dc "$F.parcial" | tail -5 | grep -q 'database dump complete' || { echo "cópia incompleta" >&2; exit 1; }
+mv "$F.parcial" "$F"; find /opt/physiolab.m3d/backups -name '*.sql.gz' -mtime +30 -delete; echo "cópia do banco: $(stat -c %s "$F") bytes"
+FIM
+chmod 700 $BASE/backup.sh
+printf '[Unit]\nDescription=PhysioLab: copia do banco\n[Service]\nType=oneshot\nExecStart=%s/backup.sh\n' $BASE > /etc/systemd/system/$SVC-backup.service
+printf '[Unit]\nDescription=PhysioLab: copia diaria do banco\n[Timer]\nOnCalendar=*-*-* 03:40:00\nRandomizedDelaySec=10m\nPersistent=true\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/$SVC-backup.timer
+systemctl daemon-reload; systemctl enable --now $SVC-backup.timer >/dev/null 2>&1
+if systemctl start $SVC-backup.service; then ok "cópia diária do banco ligada e testada"; else av "a cópia diária falhou: journalctl -u $SVC-backup"; fi
+
 # ---- comando de contas e 1º acesso
 cat > /usr/local/bin/physiolab-conta <<FIM
 #!/usr/bin/env bash
